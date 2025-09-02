@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Key Hôm Nay - KEY gộp tool Khang Dev X</title>
+  <meta name="description" content="Web Key Khang Dev X • Lofi chill • Lá rơi chuyển sang tuyết • Đếm ngược 2 giờ hết hạn • Khóa sửa đổi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --primary:#00bfff;
+      --accent:#7ef9ff;
+      --glow:#39c5bb;
+      --glass: rgba(0,0,0,.45);
+      --glass-2: rgba(0,0,0,.65);
+      --danger:#ff5c5c;
+      --ok:#00ffa6;
+      --warn:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--accent);
+      background: #000 url('https://i.ibb.co/HD9tdH8d/27a2cc78-2853-4afe-b576-60269765dfc0.jpg') no-repeat center center/cover;
+      overflow-x:hidden;
+      user-select:none;
+    }
+
+    /* Custom cursor (hide default, show glowing follower) */
+    body.hide-cursor{ cursor:none; }
+    .cursor{
+      position: fixed;
+      left: 0; top: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--primary) 40%, transparent 70%);
+      box-shadow: 0 0 12px var(--primary), 0 0 30px var(--glow);
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+      z-index: 10000;
+      opacity:.9;
+    }
+
+    /* Animated gradient title */
+    .title{
+      font-family: 'Montserrat', sans-serif;
+      font-weight:800;
+      font-size: clamp(24px, 6vw, 42px);
+      line-height:1.1;
+      letter-spacing:.5px;
+      margin: 16px 0 8px;
+      background: linear-gradient(90deg, #7ef9ff, #00bfff, #39c5bb, #7ef9ff);
+      -webkit-background-clip: text;
+      background-clip:text;
+      -webkit-text-fill-color: transparent;
+      animation: hue 6s linear infinite;
+      text-shadow: 0 0 20px rgba(0,191,255,.35);
+    }
+    @keyframes hue{
+      0%{ filter:hue-rotate(0deg); }
+      100%{ filter:hue-rotate(360deg); }
+    }
+
+    .subtitle{
+      font-size:clamp(13px, 2.5vw, 16px);
+      color:#dff9ff;
+      opacity:.9;
+      margin: 0 0 14px;
+      text-shadow:0 0 10px rgba(0,191,255,.35);
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 14px 54px;
+      min-height:100%;
+      text-align:center;
+    }
+
+    .card{
+      width:min(920px, 95vw);
+      padding: 22px 16px 18px;
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, var(--glass), var(--glass-2));
+      border-radius: 18px;
+      backdrop-filter: blur(6px) saturate(110%);
+      box-shadow: 0 20px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
+      animation: glow 2.4s ease-in-out infinite;
+    }
+    @keyframes glow{
+      0%,100%{ box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 10px rgba(0,191,255,.25), inset 0 0 0 1px rgba(255,255,255,.05); }
+      50%{ box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 30px rgba(0,191,255,.5), inset 0 0 0 1px rgba(255,255,255,.05); }
+    }
+
+    .header{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .avatar{
+      width:84px; height:84px; border-radius:50%;
+      border:2px solid var(--primary);
+      box-shadow: 0 0 18px rgba(0,191,255,.45), inset 0 0 0 3px rgba(0,0,0,.25);
+      object-fit:cover;
+      background:#000;
+    }
+
+    .key-box{
+      margin: 18px auto 12px;
+      padding: 14px 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(126,249,255,.35);
+      background: rgba(0, 10, 16, .45);
+      max-width: 740px;
+    }
+    .row{
+      display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;
+    }
+    .input{
+      width: min(600px, 88vw);
+      padding: 12px 14px;
+      font-size: clamp(14px, 3.8vw, 18px);
+      color:#061012;
+      border:none; border-radius: 12px;
+      text-align:center;
+      outline:none;
+      box-shadow: 0 0 0 2px var(--primary) inset, 0 0 18px rgba(0,191,255,.35);
+      background: linear-gradient(180deg, #dff9ff, #b9f3ff);
+      font-weight:700;
+      letter-spacing:.4px;
+    }
+    .btn{
+      padding: 10px 14px;
+      font-weight:800;
+      letter-spacing:.4px;
+      border:none; border-radius: 12px;
+      cursor:pointer;
+      color:#001018;
+      background: linear-gradient(180deg, var(--primary), #0089c4);
+      box-shadow: 0 14px 28px rgba(0,191,255,.35);
+      transition: transform .06s ease, filter .2s ease;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); filter:brightness(.9); }
+    .btn.secondary{
+      background: linear-gradient(180deg, #374151, #111827);
+      color:#bfeeff;
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .meta{
+      margin-top: 8px;
+      display:flex; gap: 10px; align-items:center; justify-content:center; flex-wrap:wrap;
+      font-size: 13px; color:#c9f7ff;
+    }
+    .pill{
+      padding: 6px 10px; border-radius: 999px;
+      border:1px solid rgba(126,249,255,.35);
+      background: rgba(0, 10, 16,.35);
+    }
+
+    .countdown{
+      font-weight: 800; color: var(--ok);
+      text-shadow: 0 0 10px rgba(0,255,166,.4);
+    }
+    .expired{ color: var(--danger); text-shadow: 0 0 12px rgba(255,92,92,.45); }
+
+    details.keys{
+      margin: 16px auto 4px;
+      width: min(860px, 92vw);
+      background: rgba(0,0,0,.45);
+      border:1px solid rgba(126,249,255,.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align:left;
+    }
+    details.keys summary{
+      cursor:pointer; outline:none;
+      font-weight:700; color:#bfeeff;
+    }
+    .list{
+      margin-top: 10px;
+      max-height: 240px;
+      overflow:auto;
+      padding-right: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color:#e6fbff;
+      scrollbar-width: thin;
+    }
+    .list code{
+      display:block;
+      padding: 4px 6px;
+      margin: 0 0 6px;
+      background: rgba(255,255,255,.05);
+      border: 1px dashed rgba(126,249,255,.3);
+      border-radius: 8px;
+      color:#dbfbff;
+    }
+
+    .audio-wrap{
+      margin: 14px auto 4px;
+      display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;
+      color:#cfefff;
+      font-size: 13px;
+    }
+    audio{
+      width:min(520px, 92vw);
+      filter: drop-shadow(0 6px 12px rgba(0,191,255,.25));
+      border-radius:12px;
+    }
+
+    /* Decorative layers */
+    .overlay{
+      position:fixed; inset:0; z-index:0;
+      background: radial-gradient(1200px 700px at 90% 10%, rgba(0,191,255,.08), transparent 60%),
+                  radial-gradient(900px 600px at 15% 80%, rgba(126,249,255,.06), transparent 65%);
+      pointer-events:none;
+    }
+    canvas#fx{
+      position: fixed; inset:0; z-index:1; pointer-events:none;
+    }
+
+    .footer-note{
+      margin-top: 10px; opacity:.8; font-size:12px; color:#bfeeff;
+    }
+
+    /* Prevent selection globally but allow for input */
+    *, *::selection{ background:none }
+    input::selection{ background:rgba(0,0,0,.1) }
+  </style>
+</head>
+<body class="hide-cursor">
+  <canvas id="fx"></canvas>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <img class="avatar" alt="Avatar" src="https://www.yeudialy.edu.vn/upload/2025/02/anh-anime-nam-chibi-01.webp" />
+        <div>
+          <div class="title">Key Hôm Nay • Khang Dev X</div>
+          <div class="subtitle">Lofi chill • Lá rơi chuyển sang tuyết • Key hết hạn sau 2 giờ</div>
+        </div>
+      </div>
+
+      <div class="key-box">
+        <div class="row" style="margin-bottom:10px">
+          <input id="keyField" class="input" type="text" value="" readonly />
+          <button id="copyBtn" class="btn">Copy Key</button>
+          <button id="refreshBtn" class="btn secondary" title="Lấy key mới (nếu đã hết hạn)">Làm mới</button>
+        </div>
+        <div class="meta">
+          <span class="pill">Trạng thái: <b id="statusText">Đang hoạt động</b></span>
+          <span class="pill">Còn lại: <b class="countdown" id="countdown">--:--:--</b></span>
+          <span class="pill">Bản quyền: Khang Dev X</span>
+        </div>
+      </div>
+
+      <details class="keys">
+        <summary>Hiển thị Danh Sách Key</summary>
+        <div class="list" id="keyList"></div>
+      </details>
+
+      <div class="audio-wrap">
+        <button id="playLofi" class="btn">Bật Lofi</button>
+        <span style="opacity:.8">• Nhạc không bản quyền •</span>
+        <audio id="lofi" preload="none" loop controls>
+          <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Komiku/Its_time_for_adventure/Komiku_-_02_-_Breath.mp3" type="audio/mpeg" />
+          <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Komiku/Its_time_for_adventure/Komiku_-_03_-_Roads_that_Don_t_Exist.mp3" type="audio/mpeg" />
+          Trình duyệt không hỗ trợ audio.
+        </audio>
+      </div>
+
+      <div class="footer-note">Bảo vệ: vô hiệu hóa F12, chuột phải và tổ hợp phổ biến. (Có thể bị bỏ qua bởi người dùng nâng cao)</div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+
+  <script>
+    // ======== Anti-inspect (client-side only; not absolute) ========
+    (function harden() {
+      const block = (e) => e.preventDefault();
+      // Disable right-click
+      document.addEventListener('contextmenu', block);
+      // Disable key combos: F12, Ctrl+Shift+I/J/C, Ctrl+U, Ctrl+S
+      document.addEventListener('keydown', (e) => {
+        const k = (e.key || '').toUpperCase();
+        if (k === 'F12') return block(e);
+        if (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(k)) return block(e);
+        if (e.ctrlKey && ['U','S','P'].includes(k)) return block(e);
+      }, true);
+      // Detect devtools via dimensions (heuristic)
+      let check = setInterval(() => {
+        if (window.outerWidth - window.innerWidth > 200 || window.outerHeight - window.innerHeight > 200) {
+          alert('DevTools đã bị vô hiệu!');
+          window.close?.();
+        }
+      }, 1500);
+      window.addEventListener('beforeunload', () => clearInterval(check));
+    })();
+
+    // ======== Keys source (user-provided) ========
+    const KEY_POOL = [
+      // Mẫu dạng như yêu cầu ban đầu
+      "KDX-3718-Codeking-ProPack-37461 Toolkit",
+      "KDX-4778-XTools-Fullset-50629 Pro tool",
+      "DVX-3822-KhangDevX-MaxTool-94529 Devx tool",
+      "CDX-7690-Codeking-Unlimited-90167 Toolkit",
+      "KDX-6988-Codeking-MaxTool-43069 Keygen",
+      "NVX-4745-DevPro-MaxTool-21894 Pro tool",
+      "KDX-3902-CoderX-Unlimited-85195 Toolkit",
+      "NVM-5059-KhangDevX-MaxTool-79068 Toolkit",
+      "NVM-5356-Codeking-Allin-35000 Pro tool",
+      "CDX-2508-DevPro-Allin-25026 Pro tool",
+
+      // Khối lớn "200 key ở đây nhé" (trích theo nội dung đã cung cấp)
+      "KDX-8145-CodeMaster-ProTool-72485 Toolkit",
+      "DVX-3927-KhangDevX-FullSet-61382 Devx tool",
+      "CDX-5731-CodeKing-Ultimate-28476 Toolkit",
+      "NVX-6195-DevPro-Premium-39571 Pro tool",
+      "NVM-7284-CoderX-Complete-47293 Toolkit",
+      "KDX-4107-XTools-Maximum-59106 Keygen",
+      "DVX-5832-CodeMaster-Advanced-61847 Devx tool",
+      "CDX-6943-KhangDevX-ProPlus-72935 Toolkit",
+      "NVX-3761-DevPro-Enterprise-48206 Pro tool",
+      "NVM-5249-CodeKing-Special-39517 Toolkit",
+      "KDX-7163-CoderX-Premium-58204 Keygen",
+      "DVX-4850-XTools-Ultimate-69317 Devx tool",
+      "CDX-6028-CodeMaster-Professional-71428 Toolkit",
+      "NVX-2947-KhangDevX-Advanced-52639 Pro tool",
+      "NVM-6731-DevPro-Complete-63740 Toolkit",
+      "KDX-3586-CodeKing-Maximum-74851 Keygen",
+      "DVX-4172-CoderX-FullSet-85962 Devx tool",
+      "CDX-5393-XTools-Enterprise-96073 Toolkit",
+      "NVX-6804-CodeMaster-Special-17184 Pro tool",
+      "NVM-7265-KhangDevX-ProPlus-28295 Toolkit",
+      "KDX-8136-DevPro-Premium-39306 Keygen",
+      "DVX-9247-CodeKing-Advanced-50417 Devx tool",
+      "CDX-1358-CoderX-Ultimate-61528 Toolkit",
+      "NVX-2469-XTools-Professional-72639 Pro tool",
+      "NVM-3570-CodeMaster-Complete-83740 Toolkit",
+      "KDX-4681-KhangDevX-Maximum-94851 Keygen",
+      "DVX-5792-DevPro-FullSet-15962 Devx tool",
+      "CDX-6803-CodeKing-Enterprise-26073 Toolkit",
+      "NVX-7914-CoderX-Special-37184 Pro tool",
+      "NVM-8025-XTools-ProPlus-48295 Toolkit",
+      "KDX-9136-CodeMaster-Premium-59306 Keygen",
+      "DVX-1247-KhangDevX-Advanced-60417 Devx tool",
+      "CDX-2358-DevPro-Ultimate-71528 Toolkit",
+      "NVX-3469-CodeKing-Professional-82639 Pro tool",
+      "NVM-4570-CoderX-Complete-93740 Toolkit",
+      "KDX-5681-XTools-Maximum-14851 Keygen",
+      "DVX-6792-CodeMaster-FullSet-25962 Devx tool",
+      "CDX-7803-KhangDevX-Enterprise-36073 Toolkit",
+      "NVX-8914-DevPro-Special-47184 Pro tool",
+      "NVM-9025-CodeKing-ProPlus-58295 Toolkit",
+      "KDX-0136-CoderX-Premium-69306 Keygen",
+      "DVX-1247-XTools-Advanced-70417 Devx tool",
+      "CDX-2358-CodeMaster-Ultimate-81528 Toolkit",
+      "NVX-3469-KhangDevX-Professional-92639 Pro tool",
+      "NVM-4570-DevPro-Complete-03740 Toolkit",
+      "KDX-5681-CodeKing-Maximum-14851 Keygen",
+      "DVX-6792-CoderX-FullSet-25962 Devx tool",
+      "CDX-7803-XTools-Enterprise-36073 Toolkit",
+      "NVX-8914-CodeMaster-Special-47184 Pro tool",
+      "NVM-9025-XTools-ProPlus-58295 Toolkit",
+      "KDX-0136-DevPro-Premium-69306 Keygen",
+      "DVX-1247-CodeKing-Advanced-70417 Devx tool",
+      "CDX-2358-CoderX-Ultimate-81528 Toolkit",
+      "NVX-3469-XTools-Professional-92639 Pro tool",
+      "NVM-4570-CodeMaster-Complete-03740 Toolkit",
+      "KDX-5681-KhangDevX-Maximum-14851 Keygen",
+      "DVX-6792-DevPro-FullSet-25962 Devx tool",
+      "CDX-7803-CodeKing-Enterprise-36073 Toolkit",
+      "NVX-8914-CoderX-Special-47184 Pro tool",
+      "NVM-9025-XTools-ProPlus-58295 Toolkit",
+      "KDX-0136-CodeMaster-Premium-69306 Keygen",
+      "DVX-1247-KhangDevX-Advanced-70417 Devx tool",
+      "CDX-2358-DevPro-Ultimate-81528 Toolkit",
+      "NVX-3469-CodeKing-Professional-92639 Pro tool",
+      "NVM-4570-CoderX-Complete-03740 Toolkit",
+      "KDX-5681-XTools-Maximum-14851 Keygen",
+      "DVX-6792-CodeMaster-FullSet-25962 Devx tool",
+      "CDX-7803-KhangDevX-Enterprise-36073 Toolkit",
+      "NVX-8914-DevPro-Special-47184 Pro tool",
+      "NVM-9025-CodeKing-ProPlus-58295 Toolkit",
+      "KDX-0136-CoderX-Premium-69306 Keygen",
+      "DVX-1247-XTools-Advanced-70417 Devx tool",
+      "CDX-2358-CodeMaster-Ultimate-81528 Toolkit",
+      "NVX-3469-KhangDevX-Professional-92639 Pro tool",
+      "NVM-4570-DevPro-Complete-03740 Toolkit",
+      "KDX-5681-CodeKing-Maximum-14851 Keygen",
+      "DVX-6792-CoderX-FullSet-25962 Devx tool",
+      "CDX-7803-XTools-Enterprise-36073 Toolkit",
+      "NVX-8914-CodeMaster-Special-47184 Pro tool",
+      "NVM-9025-KhangDevX-ProPlus-58295 Toolkit",
+      "KDX-0136-DevPro-Premium-69306 Keygen",
+      "DVX-1247-CodeKing-Advanced-70417 Devx tool",
+      "CDX-2358-CoderX-Ultimate-81528 Toolkit",
+      "NVX-3469-XTools-Professional-92639 Pro tool",
+      "NVM-4570-CodeMaster-Complete-03740 Toolkit",
+      "KDX-5681-KhangDevX-Maximum-14851 Keygen",
+      "DVX-6792-DevPro-FullSet-25962 Devx tool",
+      "CDX-7803-CodeKing-Enterprise-36073 Toolkit",
+      "NVX-8914-CoderX-Special-47184 Pro tool",
+      "NVM-9025-XTools-ProPlus-58295 Toolkit",
+      "KDX-1147-CoderX-Premium-69417 Keygen",
+      "DVX-2258-XTools-Advanced-70528 Devx tool",
+      "CDX-3369-CodeMaster-Ultimate-81639 Toolkit",
+      "NVX-4470-KhangDevX-Professional-92740 Pro tool",
+      "NVM-5581-DevPro-Complete-03851 Toolkit",
+      "KDX-6692-CodeKing-Maximum-14962 Keygen",
+      "DVX-7703-CoderX-FullSet-25073 Devx tool",
+      "CDX-8814-XTools-Enterprise-36184 Toolkit",
+      "NVX-9925-CodeMaster-Special-47295 Pro tool",
+      "NVM-0036-KhangDevX-ProPlus-58306 Toolkit",
+      "KDX-1147-DevPro-Premium-69417 Keygen",
+      "DVX-2258-CodeKing-Advanced-70528 Devx tool",
+      "CDX-3369-CoderX-Ultimate-81639 Toolkit",
+      "NVX-4470-XTools-Professional-92740 Pro tool",
+      "NVM-5581-CodeMaster-Complete-03851 Toolkit",
+      "KDX-6692-KhangDevX-Maximum-14962 Keygen",
+      "DVX-7703-DevPro-FullSet-25073 Devx tool",
+      "CDX-8814-CodeKing-Enterprise-36184 Toolkit",
+      "NVX-9925-CoderX-Special-47295 Pro tool",
+      "NVM-0036-XTools-ProPlus-58306 Toolkit",
+      "KDX-1147-CodeMaster-Premium-69417 Keygen",
+      "DVX-2258-KhangDevX-Advanced-70528 Devx tool",
+      "CDX-3369-DevPro-Ultimate-81639 Toolkit",
+      "NVX-4470-CodeKing-Professional-92740 Pro tool",
+      "NVM-5581-CoderX-Complete-03851 Toolkit",
+      "KDX-6692-XTools-Maximum-14962 Keygen",
+      "DVX-7703-CodeMaster-FullSet-25073 Devx tool",
+      "CDX-8814-KhangDevX-Enterprise-36184 Toolkit",
+      "NVX-9925-DevPro-Special-47295 Pro tool",
+      "NVM-0036-CodeKing-ProPlus-58306 Toolkit",
+      "KDX-1147-DevPro-Premium-69417 Keygen",
+      "DVX-2258-CodeKing-Advanced-70528 Devx tool",
+      "CDX-3369-CoderX-Ultimate-81639 Toolkit",
+      "NVX-4470-XTools-Professional-92740 Pro tool",
+      "NVM-5581-CodeMaster-Complete-03851 Toolkit",
+      "KDX-6692-KhangDevX-Maximum-14962 Keygen",
+      "DVX-7703-DevPro-FullSet-25073 Devx tool",
+      "CDX-8814-CodeKing-Enterprise-36184 Toolkit",
+      "NVX-9925-CoderX-Special-47295 Pro tool",
+      "NVM-0036-XTools-ProPlus-58306 Toolkit",
+      "KDX-2147-CodeMaster-Premium-70417 Keygen",
+      "DVX-3258-KhangDevX-Advanced-81528 Devx tool",
+      "CDX-4369-DevPro-Ultimate-92639 Toolkit",
+      "NVX-5470-CodeKing-Professional-03740 Pro tool",
+      "NVM-6581-CoderX-Complete-14851 Toolkit",
+      "KDX-7692-XTools-Maximum-25962 Keygen",
+      "DVX-8703-CodeMaster-FullSet-36073 Devx tool",
+      "CDX-9814-KhangDevX-Enterprise-47184 Toolkit",
+      "NVX-0925-DevPro-Special-58295 Pro tool",
+      "NVM-1036-CodeKing-ProPlus-69306 Toolkit",
+      "KDX-2147-CoderX-Premium-70417 Keygen",
+      "DVX-3258-XTools-Advanced-81528 Devx tool",
+      "CDX-4369-CodeMaster-Ultimate-92639 Toolkit",
+      "NVX-5470-KhangDevX-Professional-03740 Pro tool",
+      "NVM-6581-DevPro-Complete-14851 Toolkit",
+      "KDX-7692-CodeKing-Maximum-25962 Keygen",
+      "DVX-8703-CoderX-FullSet-36073 Devx tool",
+      "CDX-9814-XTools-Enterprise-47184 Toolkit",
+      "NVX-0925-CodeMaster-Special-58295 Pro tool",
+      "NVM-1036-KhangDevX-ProPlus-69306 Toolkit",
+      "KDX-2147-DevPro-Premium-70417 Keygen",
+      "DVX-3258-CodeKing-Advanced-81528 Devx tool",
+      "CDX-4369-CoderX-Ultimate-92639 Toolkit",
+      "NVX-5470-XTools-Professional-03740 Pro tool",
+      "NVM-6581-CodeMaster-Complete-14851 Toolkit",
+      "KDX-7692-KhangDevX-Maximum-25962 Keygen",
+      "DVX-8703-DevPro-FullSet-36073 Devx tool",
+      "CDX-9814-CodeKing-Enterprise-47184 Toolkit",
+      "NVX-0925-CoderX-Special-58295 Pro tool",
+      "NVM-1036-XTools-ProPlus-69306 Toolkit",
+      "KDX-3147-CodeMaster-Premium-81417 Keygen",
+      "DVX-4258-KhangDevX-Advanced-92528 Devx tool",
+      "CDX-5369-DevPro-Ultimate-03639 Toolkit",
+      "NVX-6470-CodeKing-Professional-14740 Pro tool",
+      "NVM-7581-CoderX-Complete-25851 Toolkit",
+      "KDX-8692-XTools-Maximum-36962 Keygen",
+      "DVX-9703-CodeMaster-FullSet-47073 Devx tool",
+      "CDX-0814-KhangDevX-Enterprise-58184 Toolkit",
+      "NVX-1925-DevPro-Special-69295 Pro tool",
+      "NVM-2036-CodeKing-ProPlus-70306 Toolkit",
+      "KDX-3147-CoderX-Premium-81417 Keygen",
+      "DVX-4258-XTools-Advanced-92528 Devx tool",
+      "CDX-5369-CodeMaster-Ultimate-03639 Toolkit",
+      "NVX-6470-KhangDevX-Professional-14740 Pro tool",
+      "NVM-7581-DevPro-Complete-25851 Toolkit",
+      "KDX-8692-CodeKing-Maximum-36962 Keygen",
+      "DVX-9703-CoderX-FullSet-47073 Devx tool",
+      "CDX-0814-XTools-Enterprise-58184 Toolkit",
+      "NVX-1925-CodeMaster-Special-69295 Pro tool",
+      "NVM-2036-KhangDevX-ProPlus-70306 Toolkit"
+    ];
+
+    // ======== UI population for list ========
+    const keyListEl = document.getElementById('keyList');
+    keyListEl.innerHTML = KEY_POOL.map(k => `<code>${k}</code>`).join('');
+
+    // ======== Active key lifecycle (2 hours) ========
+    const KEY_FIELD = document.getElementById('keyField');
+    const STATUS = document.getElementById('statusText');
+    const COUNTDOWN = document.getElementById('countdown');
+    const COPY_BTN = document.getElementById('copyBtn');
+    const REFRESH_BTN = document.getElementById('refreshBtn');
+
+    const STORAGE_KEY_VAL = 'kdx_key_value';
+    const STORAGE_KEY_TS  = 'kdx_key_start_ts';
+    const TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+    function pickKey(){
+      // Pick random from user list to align with monetization scheme
+      return KEY_POOL[Math.floor(Math.random() * KEY_POOL.length)];
+    }
+
+    function loadActive(){
+      const v = localStorage.getItem(STORAGE_KEY_VAL);
+      const ts = Number(localStorage.getItem(STORAGE_KEY_TS) || '0');
+      if (!v || !ts) return null;
+      return {v, ts};
+    }
+    function saveActive(v, ts){
+      localStorage.setItem(STORAGE_KEY_VAL, v);
+      localStorage.setItem(STORAGE_KEY_TS, String(ts));
+    }
+    function clearActive(){
+      localStorage.removeItem(STORAGE_KEY_VAL);
+      localStorage.removeItem(STORAGE_KEY_TS);
+    }
+
+    function setExpiredUI(){
+      STATUS.textContent = 'Hết hạn';
+      STATUS.classList.add('expired');
+      COUNTDOWN.textContent = '00:00:00';
+      KEY_FIELD.value = 'KEY HẾT HẠN • YÊU CẦU CẤP KEY MỚI';
+      COPY_BTN.disabled = true;
+      COPY_BTN.style.filter = 'grayscale(1)';
+    }
+
+    function setActiveUI(key){
+      STATUS.textContent = 'Đang hoạt động';
+      STATUS.classList.remove('expired');
+      COPY_BTN.disabled = false;
+      COPY_BTN.style.filter = 'none';
+      KEY_FIELD.value = key;
+    }
+
+    function ensureActiveKey(){
+      const now = Date.now();
+      const act = loadActive();
+      if (act && (now - act.ts) < TTL_MS){
+        setActiveUI(act.v);
+        return { v: act.v, ts: act.ts };
+      }
+      // create new
+      const v = pickKey();
+      const ts = now;
+      saveActive(v, ts);
+      setActiveUI(v);
+      return { v, ts };
+    }
+
+    function fmt(ms){
+      if (ms < 0) ms = 0;
+      const s = Math.floor(ms/1000);
+      const hh = String(Math.floor(s/3600)).padStart(2,'0');
+      const mm = String(Math.floor((s%3600)/60)).padStart(2,'0');
+      const ss = String(s%60).padStart(2,'0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    let active = ensureActiveKey();
+    function tick(){
+      const left = active.ts + TTL_MS - Date.now();
+      COUNTDOWN.textContent = fmt(left);
+      if (left <= 0){
+        clearInterval(tmr);
+        clearActive();
+        setExpiredUI();
+      }
+    }
+    const tmr = setInterval(tick, 1000);
+    tick();
+
+    COPY_BTN.addEventListener('click', () => {
+      KEY_FIELD.select();
+      KEY_FIELD.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      COPY_BTN.textContent = 'Đã copy ✓';
+      setTimeout(() => COPY_BTN.textContent = 'Copy Key', 1200);
+    });
+
+    REFRESH_BTN.addEventListener('click', () => {
+      const left = (active.ts + TTL_MS) - Date.now();
+      if (left > 0){
+        alert('Key chưa hết hạn, vui lòng chờ kết thúc đếm ngược để lấy key mới.');
+        return;
+      }
+      clearActive();
+      active = ensureActiveKey();
+      tick();
+    });
+
+    // ======== Lofi play button (autoplay may require user gesture) ========
+    const audio = document.getElementById('lofi');
+    document.getElementById('playLofi').addEventListener('click', async () => {
+      try{
+        if (audio.paused) await audio.play(); else audio.pause();
+      }catch(e){
+        alert('Trình duyệt chặn tự động phát âm thanh, hãy thao tác lại.');
+      }
+    });
+
+    // ======== Canvas FX: Autumn leaves ➜ Snow transition ========
+    (function seasonalFX(){
+      const canvas = document.getElementById('fx');
+      const ctx = canvas.getContext('2d');
+      let w, h, pxRatio = Math.max(1, window.devicePixelRatio || 1);
+      function resize(){
+        w = canvas.clientWidth = window.innerWidth;
+        h = canvas.clientHeight = window.innerHeight;
+        canvas.width = Math.floor(w * pxRatio);
+        canvas.height= Math.floor(h * pxRatio);
+        ctx.setTransform(pxRatio, 0, 0, pxRatio, 0, 0);
+      }
+      window.addEventListener('resize', resize, {passive:true});
+      resize();
+
+      const leavesColors = ['#fdbb2d', '#ff6a00', '#ffd166', '#fca311', '#f9844a'];
+      const snowColors = ['#eaf7ff', '#f6fbff', '#dff6ff', '#ffffff'];
+      const LEAF_EMOJI = ['🍁','🍂','🍃'];
+
+      const MAX_PART = 120;
+      const parts = [];
+      const rand = (a,b)=> a + Math.random()*(b-a);
+
+      function spawnLeaf(){
+        return {
+          type:'leaf',
+          x: rand(0, w),
+          y: rand(-40, -10),
+          size: rand(14, 26),
+          speedY: rand(0.6, 1.4),
+          speedX: rand(-0.4, 0.4),
+          rot: rand(0, Math.PI*2),
+          rotSpeed: rand(-0.02, 0.02),
+          alpha: rand(0.6, 1),
+          color: leavesColors[Math.floor(Math.random()*leavesColors.length)],
+          emoji: LEAF_EMOJI[Math.floor(Math.random()*LEAF_EMOJI.length)]
+        };
+      }
+      function spawnSnow(){
+        return {
+          type:'snow',
+          x: rand(0, w),
+          y: rand(-20, -6),
+          r: rand(1.2, 3.2),
+          speedY: rand(0.6, 1.3),
+          speedX: rand(-0.3, 0.3),
+          alpha: rand(0.6, 1),
+          color: snowColors[Math.floor(Math.random()*snowColors.length)]
+        };
+      }
+
+      // initial populate
+      for (let i=0;i<MAX_PART;i++){
+        parts.push( i%2 ? spawnLeaf() : spawnSnow() );
+      }
+
+      // Transition control
+      let start = Date.now();
+      function transitionFactor(){ // 0 ➜ 1 over 60 seconds (autumn ➜ winter)
+        const t = (Date.now() - start)/1000;
+        return Math.max(0, Math.min(1, t/60));
+      }
+
+      function step(){
+        ctx.clearRect(0,0,w,h);
+        const t = transitionFactor();
+
+        // target counts
+        const targetLeaves = Math.floor(MAX_PART * (1 - t));
+        const targetSnow   = Math.floor(MAX_PART * (0.6 + 0.4*t));
+
+        // balance counts
+        const leavesCount = parts.filter(p=>p.type==='leaf').length;
+        const snowCount   = parts.filter(p=>p.type==='snow').length;
+
+        if (leavesCount < targetLeaves){
+          for (let i=0;i< (targetLeaves - leavesCount); i++) parts.push(spawnLeaf());
+        }
+        if (snowCount < targetSnow){
+          for (let i=0;i< (targetSnow - snowCount); i++) parts.push(spawnSnow());
+        }
+
+        // update & draw
+        for (let i=parts.length-1;i>=0;i--){
+          const p = parts[i];
+          if (p.type==='leaf'){
+            p.x += p.speedX + Math.sin((p.y+ i)%50)/20;
+            p.y += p.speedY;
+            p.rot += p.rotSpeed;
+            if (p.y > h+30 || p.x < -40 || p.x > w+40){
+              parts.splice(i,1);
+              if (Math.random() < (1 - t)) parts.push(spawnLeaf());
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = p.alpha * (1 - t*0.6); // fade out leaves as winter approaches
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.font = `${p.size}px serif`;
+            ctx.fillText(p.emoji, 0, 0);
+            ctx.restore();
+          }else{
+            p.x += p.speedX + Math.sin((p.y + i)%60)/30;
+            p.y += p.speedY;
+            if (p.y > h+10 || p.x < -10 || p.x > w+10){
+              parts.splice(i,1);
+              // more snow over time
+              if (Math.random() < (0.6 + 0.4*t)) parts.push(spawnSnow());
+              continue;
+            }
+            ctx.beginPath();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      step();
+    })();
+
+    // ======== Fancy cursor follower ========
+    (function cursorFX(){
+      const c = document.getElementById('cursor');
+      let x = window.innerWidth/2, y = window.innerHeight/2;
+      let mx = x, my = y;
+
+      window.addEventListener('mousemove', (e)=>{
+        x = e.clientX; y = e.clientY;
+      }, {passive:true});
+
+      function loop(){
+        mx += (x - mx) * 0.2;
+        my += (y - my) * 0.2;
+        c.style.transform = `translate(${mx}px, ${my}px)`;
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>
